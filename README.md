@@ -16,5 +16,5 @@ Scope mistakes waste hunts. This tool is a small guardrail before the first test
 
 ## Related
 
-- ForkProof Kit: https://github.com/Waguri-7/forkproof-kit
-- Pilot Risk Scan: https://github.com/Waguri-7/pilot-risk-scan
+- ForkProof Kit: https://github.com/0xrifu/forkproof-kit
+- Pilot Risk Scan: https://github.com/0xrifu/pilot-risk-scan
