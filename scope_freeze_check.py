@@ -23,6 +23,7 @@ REQUIRED = [
 ]
 
 INVALID_VALUES = {"", "tbd", "unknown", "todo", "n/a", "na", "-"}
+PLACEHOLDER_WORDS = {"tbd", "unknown", "todo", "pending", "later"}
 
 
 def field_value(text: str, field: str) -> str | None:
@@ -51,7 +52,7 @@ def main() -> int:
         value = field_value(text, field)
         if value is None:
             missing.append(field)
-        elif value.lower() in INVALID_VALUES:
+        elif value.lower() in INVALID_VALUES or PLACEHOLDER_WORDS.intersection(re.findall(r"[a-z]+", value.lower())):
             invalid.append(field)
 
     if missing:

@@ -24,3 +24,9 @@ Scope mistakes waste hunts. This tool is a small guardrail before the first test
 ```bash
 python3 scope_freeze_check.py examples/scope-freeze.md
 ```
+
+## Tests
+
+```bash
+python -m unittest discover -s tests
+```

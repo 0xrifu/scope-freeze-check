@@ -42,6 +42,14 @@ class ScopeFreezeCheckTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("Payout asset", result.stdout)
 
+    def test_tbd_later_field_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            note = Path(tmp) / "scope.md"
+            note.write_text(EXAMPLE.read_text().replace("Payout chain: Ethereum", "Payout chain: TBD later"))
+            result = run(note)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("Payout chain", result.stdout)
+
     def test_missing_file_is_clean_error(self):
         result = run(ROOT / "does-not-exist.md")
         self.assertEqual(result.returncode, 2)
